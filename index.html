@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananya Badagi — Data Platform & AI Systems Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fafafa;
+            --white: #ffffff;
+            --text: #1a1a1a;
+            --text-secondary: #6b7280;
+            --text-tertiary: #9ca3af;
+            --accent: #4f6df5;
+            --accent-hover: #3b5de7;
+            --accent-light: #eef1fe;
+            --border: #e5e7eb;
+            --border-light: #f3f4f6;
+            --tag-bg: #f3f4f6;
+            --card-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+            --serif: 'Newsreader', Georgia, serif;
+            --sans: 'Inter', -apple-system, system-ui, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { color: var(--accent-hover); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(250,250,250,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        nav .inner {
+            max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 56px;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 0.75rem;
+            font-weight: 600; font-size: 0.95rem; color: var(--text);
+        }
+        .nav-logo-mark {
+            background: var(--text); color: white;
+            font-family: var(--serif); font-weight: 600; font-style: italic;
+            font-size: 0.8rem; padding: 0.3rem 0.5rem; border-radius: 6px;
+        }
+        .nav-links { display: flex; align-items: center; gap: 2rem; }
+        .nav-links a { color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--text); }
+        .nav-links a.nav-cta {
+            background: var(--accent); color: white;
+            padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.85rem;
+        }
+        .nav-links a.nav-cta:hover { background: var(--accent-hover); color: white; }
+
+        /* ─── HERO ─── */
+        .hero {
+            padding: 8rem 0 4rem;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+        }
+        .hero-left .label {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+            font-weight: 400; line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 em {
+            font-style: italic; color: var(--accent);
+        }
+        .hero-desc {
+            color: var(--text-secondary); font-size: 0.95rem;
+            line-height: 1.7; margin-bottom: 2rem; max-width: 480px;
+        }
+        .hero-desc strong { color: var(--text); font-weight: 600; }
+        .hero-buttons { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.6rem 1.25rem; border-radius: 8px;
+            font-size: 0.875rem; font-weight: 500;
+            border: 1px solid var(--border); background: var(--white);
+            color: var(--text); cursor: pointer; transition: all 0.2s;
+        }
+        .btn:hover { border-color: #ccc; }
+        .btn-primary {
+            background: var(--accent); color: white; border-color: var(--accent);
+        }
+        .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: white; }
+
+        /* ─── DATA PLATFORM STACK ─── */
+        .hero-right { position: relative; }
+        .stack-card {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.5rem;
+        }
+        .stack-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.25rem;
+        }
+        .stack-tabs { display: flex; gap: 0.5rem; }
+        .stack-tab {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em;
+            text-transform: uppercase; color: var(--text-tertiary);
+            padding: 0.3rem 0.75rem; border-radius: 100px;
+            border: 1px solid var(--border); background: none; cursor: pointer;
+        }
+        .stack-tab.active { background: var(--text); color: white; border-color: var(--text); }
+        .stack-stages { display: flex; flex-direction: column; gap: 0.75rem; }
+        .stack-stage {
+            display: grid; grid-template-columns: 80px 1fr; gap: 1rem;
+            align-items: start; padding: 0.75rem 0;
+            border-top: 1px solid var(--border-light);
+        }
+        .stage-label {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em;
+            text-transform: uppercase; color: var(--text-tertiary);
+            padding-top: 0.1rem;
+        }
+        .stage-tools { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+        .stage-desc { font-size: 0.8rem; color: var(--text-tertiary); margin-top: 0.15rem; }
+
+        /* ─── SECTION SHARED ─── */
+        section { padding: 5rem 0; }
+        .section-label {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 0.5rem;
+        }
+        .section-num { color: var(--text-tertiary); margin-right: 0.5rem; }
+        .section-title {
+            font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 400; line-height: 1.2; margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            color: var(--text-secondary); font-size: 0.95rem;
+            max-width: 550px; margin-bottom: 3rem;
+        }
+
+        /* ─── FEATURED PROJECTS ─── */
+        .projects-featured {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+        .project-featured {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: 12px; overflow: hidden;
+        }
+        .project-preview {
+            background: #1a1a2e; padding: 1.5rem;
+            min-height: 180px; position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .project-preview-text {
+            color: rgba(255,255,255,0.5); font-size: 0.8rem;
+            font-family: 'Courier New', monospace;
+            text-align: center; line-height: 1.8;
+        }
+        .project-body { padding: 1.5rem; }
+        .project-tags-row {
+            display: flex; gap: 0.5rem; flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+        }
+        .project-tag {
+            font-size: 0.7rem; font-weight: 500; letter-spacing: 0.03em;
+            text-transform: uppercase; color: var(--text-tertiary);
+        }
+        .project-tag + .project-tag::before {
+            content: '·'; margin-right: 0.5rem;
+        }
+        .project-body h3 {
+            font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+        .project-body p {
+            color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .project-features {
+            display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;
+        }
+        .feature-chip {
+            font-size: 0.8rem; color: var(--text-secondary);
+            background: var(--tag-bg); padding: 0.3rem 0.75rem;
+            border-radius: 6px; display: inline-flex; align-items: center; gap: 0.3rem;
+        }
+        .feature-chip::before { content: '✓'; color: var(--accent); font-size: 0.75rem; }
+        .project-links { display: flex; gap: 1rem; }
+        .project-links a {
+            font-size: 0.85rem; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 0.3rem;
+        }
+
+        /* ─── MORE PROJECTS ─── */
+        .more-projects h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; }
+        .projects-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+        .project-card {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.5rem;
+            transition: box-shadow 0.2s;
+        }
+        .project-card:hover { box-shadow: var(--card-shadow); }
+        .project-card .project-tags-row { margin-bottom: 0.5rem; }
+        .project-card h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .project-card p {
+            color: var(--text-secondary); font-size: 0.875rem;
+            line-height: 1.6; margin-bottom: 1rem;
+        }
+        .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+        .card-tag {
+            font-size: 0.75rem; font-weight: 500;
+            background: var(--tag-bg); color: var(--text-secondary);
+            padding: 0.2rem 0.6rem; border-radius: 5px;
+        }
+
+        /* ─── EXPERIENCE ─── */
+        .experience-section { border-top: 1px solid var(--border); }
+        .exp-header-row {
+            display: flex; justify-content: space-between; align-items: start;
+            flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem;
+        }
+        .exp-company-block { display: flex; align-items: center; gap: 1rem; }
+        .exp-logo {
+            width: 48px; height: 48px; border-radius: 10px;
+            background: var(--text); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.7rem; letter-spacing: 0.05em;
+        }
+        .exp-company-name { font-weight: 700; font-size: 1.1rem; }
+        .exp-company-sub { color: var(--text-tertiary); font-size: 0.85rem; }
+        .exp-date-loc { text-align: right; color: var(--text-tertiary); font-size: 0.85rem; }
+
+        .exp-highlights {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .exp-highlight-title {
+            font-family: var(--serif); font-size: 1.5rem;
+            font-weight: 400; margin-bottom: 0.25rem;
+        }
+        .exp-highlight-sub {
+            font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em;
+            text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 0.75rem;
+        }
+        .exp-highlight h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .exp-highlight p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; }
+
+        /* ─── ABOUT ─── */
+        .about-section { border-top: 1px solid var(--border); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+        }
+        .about-text h2 {
+            font-family: var(--serif); font-size: 2.25rem;
+            font-weight: 400; line-height: 1.2; margin-bottom: 1.5rem;
+        }
+        .about-text p {
+            color: var(--text-secondary); font-size: 0.95rem;
+            line-height: 1.7; margin-bottom: 1rem;
+        }
+        .toolkit-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+        }
+        .toolkit-label {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 0.5rem;
+        }
+        .toolkit-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .toolkit-item {
+            font-size: 0.8rem; font-weight: 500;
+            background: var(--tag-bg); color: var(--text-secondary);
+            padding: 0.25rem 0.65rem; border-radius: 6px;
+        }
+
+        /* ─── CONTACT ─── */
+        .contact-section { border-top: 1px solid var(--border); }
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+            align-items: start;
+        }
+        .contact-left h2 {
+            font-family: var(--serif); font-size: 2.5rem;
+            font-weight: 400; margin-bottom: 1rem;
+        }
+        .contact-left p {
+            color: var(--text-secondary); font-size: 0.95rem;
+            line-height: 1.7; margin-bottom: 1.5rem;
+        }
+        .contact-email {
+            font-size: 1.1rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 0.4rem;
+        }
+        .contact-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .contact-info-row {
+            display: flex; align-items: center; gap: 0.5rem;
+            color: var(--text-secondary); font-size: 0.9rem;
+        }
+        .contact-form {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.5rem;
+        }
+        .contact-form label {
+            font-size: 0.8rem; color: var(--text-tertiary); font-weight: 500;
+            display: block; margin-bottom: 0.75rem;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+        .form-input {
+            width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 0.875rem; font-family: var(--sans);
+            outline: none; background: var(--bg);
+        }
+        .form-input:focus { border-color: var(--accent); }
+        .form-submit {
+            background: var(--accent); color: white; border: none;
+            padding: 0.6rem 1.5rem; border-radius: 8px;
+            font-size: 0.875rem; font-weight: 600; cursor: pointer;
+            font-family: var(--sans);
+        }
+        .form-submit:hover { background: var(--accent-hover); }
+
+        /* ─── FOOTER ─── */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+        }
+        .footer-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer-links a { color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; }
+        .footer-links a:hover { color: var(--text); }
+        .footer-copy { color: var(--text-tertiary); font-size: 0.8rem; }
+        .footer-tagline { color: var(--text-tertiary); font-size: 0.8rem; font-style: italic; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; padding-top: 6rem; }
+            .projects-featured { grid-template-columns: 1fr; }
+            .exp-highlights { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .toolkit-grid { grid-template-columns: 1fr; }
+            .nav-links a:not(.nav-cta) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+    <div class="inner">
+        <a href="#" class="nav-logo">
+            <span class="nav-logo-mark">ab.</span>
+            Ananya Badagi
+        </a>
+        <div class="nav-links">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#about">About</a>
+            <a href="#contact" class="nav-cta">Let's talk →</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<div class="container">
+<section class="hero">
+    <div class="hero-left">
+        <div class="label">Data Platform Software Engineer · Bengaluru, India</div>
+        <h1>I build data systems that make complex operations <em>easier to trust.</em></h1>
+        <p class="hero-desc">
+            I'm <strong>Ananya Badagi</strong>, a Data Platform Software Engineer currently interning at <strong>CRED</strong>. My focus is reliable data systems, thoughtful automation, and AI that knows its limits.
+        </p>
+        <div class="hero-buttons">
+            <a href="#work" class="btn btn-primary">View selected work →</a>
+            <a href="#" class="btn">↓ Download resume</a>
+        </div>
+        <a href="#contact" style="color: var(--text-secondary); font-size: 0.875rem;">Contact →</a>
+    </div>
+    <div class="hero-right">
+        <div class="stack-card">
+            <div class="stack-header">
+                <div class="stack-tabs">
+                    <button class="stack-tab">API / INFRA</button>
+                    <button class="stack-tab active">DATA PLATFORM</button>
+                </div>
+            </div>
+            <div class="stack-stages">
+                <div class="stack-stage">
+                    <div class="stage-label">INGEST</div>
+                    <div class="stage-content">
+                        <div class="stage-tools">SQS · DynamoDB · S3</div>
+                        <div class="stage-desc">Raw event capture and durable storage</div>
+                    </div>
+                </div>
+                <div class="stack-stage">
+                    <div class="stage-label">VALIDATE</div>
+                    <div class="stage-content">
+                        <div class="stage-tools">Great Expectations · SQL checks</div>
+                        <div class="stage-desc">Row-level data quality and business rules</div>
+                    </div>
+                </div>
+                <div class="stack-stage">
+                    <div class="stage-label">SERVE</div>
+                    <div class="stage-content">
+                        <div class="stage-tools">Apache Pinot · FastAPI</div>
+                        <div class="stage-desc">Sub-second analytical queries and agents</div>
+                    </div>
+                </div>
+                <div class="stack-stage">
+                    <div class="stage-label">EVALUATE</div>
+                    <div class="stage-content">
+                        <div class="stage-tools">MLflow · sqlglot · DuckDB</div>
+                        <div class="stage-desc">Track experiments and change diffs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
+<!-- ─── SELECTED WORK ─── -->
+<section id="work">
+<div class="container">
+    <div class="section-label"><span class="section-num">01</span> / SELECTED WORK</div>
+    <h2 class="section-title">From data to dependable systems.</h2>
+    <p class="section-subtitle">A selection of my work across agentic AI, data quality, and distributed systems.</p>
+
+    <div class="projects-featured">
+        <!-- Alex -->
+        <div class="project-featured">
+            <div class="project-preview">
+                <div class="project-preview-text">
+                    &gt; Hi, can I get parental leave info?<br>
+                    &gt; Sure. Looking up the policy...<br>
+                    &gt; HR systems answer the same questions every day.
+                </div>
+            </div>
+            <div class="project-body">
+                <div class="project-tags-row">
+                    <span class="project-tag">AGENTIC AI</span>
+                    <span class="project-tag">HR AUTOMATION</span>
+                </div>
+                <h3>Alex — Agentic HR Copilot</h3>
+                <p>I explored an HR assistant that grounds answers in policy, looks up employee-specific information through tools, and hands sensitive questions back to a human.</p>
+                <div class="project-features">
+                    <span class="feature-chip">Policy-grounded answers</span>
+                    <span class="feature-chip">Employee-specific lookup</span>
+                    <span class="feature-chip">Abstention when unsupported</span>
+                    <span class="feature-chip">Human escalation</span>
+                </div>
+                <div class="project-links">
+                    <a href="#">◈ About this demo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini Investigation Agent -->
+        <div class="project-featured">
+            <div class="project-preview">
+                <div class="project-preview-text">
+                    Mini Investigation Agent<br><br>
+                    Financial alert → Evidence memo<br>
+                    Deterministic · Testable · Auditable
+                </div>
+            </div>
+            <div class="project-body">
+                <div class="project-tags-row">
+                    <span class="project-tag">APPLIED AI</span>
+                    <span class="project-tag">EVALUATION</span>
+                </div>
+                <h3>Mini Investigation Agent</h3>
+                <p>An auditable AI workflow that turns financial alerts into evidence-backed investigation memos.</p>
+                <div class="project-features">
+                    <span class="feature-chip">Gathers related records</span>
+                    <span class="feature-chip">Cites exact evidence</span>
+                    <span class="feature-chip">Deterministic & testable</span>
+                    <span class="feature-chip">Human review</span>
+                </div>
+                <div class="project-links">
+                    <a href="#">◇ Read the case study</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medallion Lakehouse -->
+    <div class="project-featured" style="margin-bottom: 2.5rem;">
+        <div class="project-body" style="padding: 2rem;">
+            <div class="project-tags-row">
+                <span class="project-tag">DATA PLATFORM</span>
+                <span class="project-tag">LAKEHOUSE</span>
+            </div>
+            <h3>End-to-End Medallion Lakehouse Pipeline</h3>
+            <p>A bronze → silver → gold pipeline over real NYC taxi data that publishes a table only after the data has proved itself.</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 1.5rem 0;">
+                <div>
+                    <div style="font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem;">Land the raw files</div>
+                    <div style="color: var(--text-secondary); font-size: 0.8rem;">Yellow-taxi trips (Parquet) are split into daily drops, two zones (CSV) and hourly weather (JSON) land as-is.</div>
+                </div>
+                <div>
+                    <div style="font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem;">Clean, and quarantine what fails</div>
+                    <div style="color: var(--text-secondary); font-size: 0.8rem;">A rule engine checks every row. Failing rows move to quarantine with the rule they broke and their original value.</div>
+                </div>
+                <div>
+                    <div style="font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem;">Publish only what passed</div>
+                    <div style="color: var(--text-secondary); font-size: 0.8rem;">A reconciliation gate proves every new row is accounted for, then a Great Expectations contract enforces write-once publishing.</div>
+                </div>
+            </div>
+            <div class="card-tags">
+                <span class="card-tag">PySpark</span>
+                <span class="card-tag">Great Expectations</span>
+                <span class="card-tag">Delta Lake</span>
+                <span class="card-tag">Python</span>
+            </div>
+            <div class="project-links">
+                <a href="#">◈ See the pipeline design →</a>
+                <a href="https://github.com/BadagiAnanya" target="_blank">◇ View source on GitHub →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- More Projects -->
+    <div class="more-projects">
+        <h3>More projects</h3>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-tags-row">
+                    <span class="project-tag">DATA QUALITY</span>
+                    <span class="project-tag">AGENTIC AI</span>
+                </div>
+                <h4>Self-Healing Data Pipeline</h4>
+                <p>I built an Airflow 3.0 pipeline with a local LLaMA 3.2 model to diagnose and remediate missing values, type mismatches, and malformed rows — with graceful degradation when records can't be repaired.</p>
+                <div class="card-tags">
+                    <span class="card-tag">Airflow 3.0</span>
+                    <span class="card-tag">LLaMA 3.2</span>
+                    <span class="card-tag">Python</span>
+                </div>
+                <div class="project-links">
+                    <a href="#">◇ View code →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-tags-row">
+                    <span class="project-tag">SYSTEM DESIGN</span>
+                    <span class="project-tag">PAYMENTS</span>
+                </div>
+                <h4>Payment Gateway LLD</h4>
+                <p>I designed a multi-gateway payment system in Java using Strategy, Template Method, Proxy, and Factory patterns. Retries and idempotency preserve the original result across repeated requests.</p>
+                <div class="card-tags">
+                    <span class="card-tag">Java</span>
+                    <span class="card-tag">Design Patterns</span>
+                </div>
+                <div class="project-links">
+                    <a href="#">◇ View code →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-tags-row">
+                    <span class="project-tag">DISTRIBUTED SYSTEMS</span>
+                </div>
+                <h4>Mini CDN</h4>
+                <p>A reverse proxy with LRU caching, request coalescing, ETag conditional responses, gzip compression, Prometheus metrics, and consistent-hash routing across nodes.</p>
+                <div class="card-tags">
+                    <span class="card-tag">Java</span>
+                    <span class="card-tag">Spring Boot</span>
+                    <span class="card-tag">Docker</span>
+                </div>
+                <div class="project-links">
+                    <a href="#">◇ View code →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-tags-row">
+                    <span class="project-tag">MLOPS</span>
+                    <span class="project-tag">SECURITY</span>
+                </div>
+                <h4>Network Security MLOps Pipeline</h4>
+                <p>A phishing-detection pipeline with schema validation, drift detection, experiment tracking with MLflow, and model serving via FastAPI.</p>
+                <div class="card-tags">
+                    <span class="card-tag">MLflow</span>
+                    <span class="card-tag">FastAPI</span>
+                    <span class="card-tag">Python</span>
+                </div>
+                <div class="project-links">
+                    <a href="#">◇ View code →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience" class="experience-section">
+<div class="container">
+    <div class="section-label"><span class="section-num">02</span> / EXPERIENCE</div>
+    <h2 class="section-title">Engineering for real operations.</h2>
+    <p class="section-subtitle">At CRED, I work on the systems behind reliable payment data and operational workflows.</p>
+
+    <div class="exp-header-row">
+        <div class="exp-company-block">
+            <div class="exp-logo">CRED</div>
+            <div>
+                <div class="exp-company-name">Data Platform · Internship</div>
+                <div class="exp-company-sub">CRED (DreamPlug Technologies)</div>
+            </div>
+        </div>
+        <div class="exp-date-loc">
+            Dec 2025 — Present<br>Bengaluru, India
+        </div>
+    </div>
+
+    <div class="exp-highlights">
+        <div class="exp-highlight">
+            <div class="exp-highlight-title">1–3 days → 2–3 min</div>
+            <div class="exp-highlight-sub">HIGH-VOLUME, PAYMENT PIPELINES</div>
+            <h4>Actionable diagnostics</h4>
+            <p>Enhanced Great Expectations checks with time descriptions, failure counts, and failing values — making pipeline issues actionable in minutes instead of days.</p>
+        </div>
+        <div class="exp-highlight">
+            <div class="exp-highlight-title">1 → 5 channels</div>
+            <div class="exp-highlight-sub">INFRA · FASTER</div>
+            <h4>Dependency-graph replication</h4>
+            <p>I built Java + Jenkins orchestration to replicate full configuration dependency graphs across 5 channels, removing the manual DevOps step.</p>
+        </div>
+        <div class="exp-highlight">
+            <div class="exp-highlight-title">3–5 hours → 1–2 min</div>
+            <div class="exp-highlight-sub">CRITICAL VALIDATION SUITE</div>
+            <h4>Deterministic pipeline validation</h4>
+            <p>I replaced a manual dependency with a deterministic Cypher-to-DynamoDB validation suite, and SQL validation across SQS ingestion and Apache Pinot writes.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about" class="about-section">
+<div class="container">
+    <div class="section-label"><span class="section-num">03</span> / ABOUT & TOOLKIT</div>
+    <div class="about-grid">
+        <div class="about-text">
+            <h2>Curious about the system.<br>Careful about the details.</h2>
+            <p>I'm an engineering student at <strong>KLE Technological University</strong>, pursuing a B.E. in Electronics & Communication Engineering.</p>
+            <p>I'm interested in data platforms, reliable automation, and applied AI. I like working where data quality, distributed systems, and evaluation meet — making complex workflows easier to reason about.</p>
+        </div>
+        <div class="toolkit">
+            <div class="toolkit-grid">
+                <div class="toolkit-group">
+                    <div class="toolkit-label">LANGUAGES</div>
+                    <div class="toolkit-items">
+                        <span class="toolkit-item">Python</span>
+                        <span class="toolkit-item">SQL</span>
+                        <span class="toolkit-item">Java</span>
+                        <span class="toolkit-item">C++</span>
+                    </div>
+                </div>
+                <div class="toolkit-group">
+                    <div class="toolkit-label">DATA, STORAGE & MESSAGING</div>
+                    <div class="toolkit-items">
+                        <span class="toolkit-item">Apache Pinot</span>
+                        <span class="toolkit-item">DynamoDB</span>
+                        <span class="toolkit-item">MongoDB</span>
+                        <span class="toolkit-item">S3</span>
+                        <span class="toolkit-item">SQS</span>
+                    </div>
+                </div>
+                <div class="toolkit-group">
+                    <div class="toolkit-label">DATA QUALITY & PIPELINES</div>
+                    <div class="toolkit-items">
+                        <span class="toolkit-item">Great Expectations</span>
+                        <span class="toolkit-item">Schema validation</span>
+                        <span class="toolkit-item">Drift detection</span>
+                        <span class="toolkit-item">ETL</span>
+                    </div>
+                </div>
+                <div class="toolkit-group">
+                    <div class="toolkit-label">MLOPS & QUERY ANALYSIS</div>
+                    <div class="toolkit-items">
+                        <span class="toolkit-item">MLflow</span>
+                        <span class="toolkit-item">DagsHub</span>
+                        <span class="toolkit-item">FastAPI</span>
+                        <span class="toolkit-item">sqlglot</span>
+                        <span class="toolkit-item">DuckDB</span>
+                    </div>
+                </div>
+                <div class="toolkit-group">
+                    <div class="toolkit-label">DEVOPS & TOOLING</div>
+                    <div class="toolkit-items">
+                        <span class="toolkit-item">Docker</span>
+                        <span class="toolkit-item">Jenkins</span>
+                        <span class="toolkit-item">Kong</span>
+                        <span class="toolkit-item">Git</span>
+                    </div>
+                </div>
+                <div class="toolkit-group">
+                    <div class="toolkit-label">LIBRARIES</div>
+                    <div class="toolkit-items">
+                        <span class="toolkit-item">Pandas</span>
+                        <span class="toolkit-item">NumPy</span>
+                        <span class="toolkit-item">scikit-learn</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact" class="contact-section">
+<div class="container">
+    <div class="section-label"><span class="section-num">04</span> / CONTACT</div>
+    <div class="contact-grid">
+        <div class="contact-left">
+            <h2>Let's connect.</h2>
+            <p>I'm always interested in conversations about data platforms, reliable systems, and practical AI.</p>
+            <a href="mailto:ananya.a.badagi1402@gmail.com" class="contact-email">ananya.a.badagi1402@gmail.com ↗</a>
+            <div style="margin-top: 1.5rem;">
+                <div class="contact-actions">
+                    <a href="#" class="btn btn-primary">↓ Download resume</a>
+                </div>
+                <div class="contact-info-row" style="margin-top: 1rem;">
+                    📞 +91 88884 48352
+                </div>
+            </div>
+        </div>
+        <div class="contact-right">
+            <div class="contact-form">
+                <label>Visiting? Say hi <span style="color:var(--text-tertiary)">(optional)</span></label>
+                <div class="form-row">
+                    <input type="text" class="form-input" placeholder="Your name">
+                    <input type="text" class="form-input" placeholder="Engineer">
+                </div>
+                <div style="display:flex; gap:0.75rem; align-items: center;">
+                    <input type="text" class="form-input" placeholder="Your message..." style="flex:1">
+                    <button class="form-submit">Say hi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+<div class="container">
+    <div class="footer-inner">
+        <div class="footer-links">
+            <a href="https://linkedin.com/in/ananya-badagi-4a5b5a25b/" target="_blank">LinkedIn ↗</a>
+            <a href="https://github.com/BadagiAnanya" target="_blank">GitHub ↗</a>
+        </div>
+        <div class="footer-tagline">Bengaluru, India · UTC+5:30</div>
+        <div class="footer-copy">© 2026 Ananya Badagi · A little curiosity. A lot of care.</div>
+    </div>
+</div>
+</footer>
+
+</body>
+</html>
